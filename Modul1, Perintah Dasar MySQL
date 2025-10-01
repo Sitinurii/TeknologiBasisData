@@ -1,0 +1,129 @@
+    PERINTAH DASAR MYSSQL
+
+-- Membuat database baru
+create database perkuliahan;
+
+-- Melihat daftar database
+show databases;
+
+-- Menghapus database perkuliahan
+drop database perkuliahan;
+
+-- Menggunakan database perkuliahan
+use perkuliahan;
+
+-- Membuat tabel mahasiswa
+create table mahasiswa (
+    nim char(10) primary key,
+    nama varchar(20) not null,
+    alamat varchar(50)
+);
+
+-- Menghapus tabel mahasiswa
+drop table mahasiswa;
+
+-- Menambahkan kolom noHP pada tabel mahasiswa
+alter table mahasiswa add noHP varchar(15);
+
+-- Menambahkan data ke tabel mahasiswa
+insert into mahasiswa (nim, nama, alamat, noHP)
+values ('A0001', 'Riwei', 'Mataram', '087826074312');
+
+-- Menampilkan semua data dari tabel mahasiswa
+select * from mahasiswa;
+
+-- Mengubah data pada kolom nama menjadi 'Nuri' 
+-- untuk mahasiswa dengan nim 'A0001'
+update mahasiswa
+set nama = 'Nuri'
+where nim = 'A0001';
+
+-- Menampilkan kembali data untuk memastikan perubahan berhasil
+select * from mahasiswa;
+
+
+
+
+
+
+
+
+    STUDY KASUS
+
+-- Membuat database
+create database perkuliahan;
+
+-- Melihat daftar database
+show databases;
+
+-- Menggunakan database perkuliahan
+use perkuliahan;
+
+-- Membuat tabel mahasiswa
+create table mahasiswa (
+    nim char(10) primary key,
+    nama varchar(20),
+    alamat varchar(50)
+);
+
+-- Membuat tabel dosen
+create table dosen (
+    dosenID char(10) primary key,
+    nama varchar(20)
+);
+
+-- Membuat tabel mata kuliah
+create table mk (
+    mkID char(10) primary key,
+    nama varchar(20)
+);
+
+-- Membuat tabel nilai
+create table nilai (
+    nilaiID char(10) primary key,
+    nim char(10),
+    mkID char(10),
+    dosenID char(10),
+    nilaiAngka tinyint unsigned,
+    foreign key (nim) references mahasiswa(nim),
+    foreign key (mkID) references mk(mkID),
+    foreign key (dosenID) references dosen(dosenID)
+);
+
+-- Insert data ke tabel mahasiswa
+insert into mahasiswa (nim, nama, alamat) values
+('A001', 'Nuri', 'Lombok Timur'),
+('A002', 'Suela', 'Suela'),
+('A003', 'Mina', 'Gunung Sari');
+
+-- Insert data ke tabel dosen
+insert into dosen (dosenID, nama) values
+('D001', 'pak Ashril'),
+('D002', 'pak Arief'),
+('D003', 'buk Ewik');
+
+-- Insert data ke tabel mk (mata kuliah)
+insert into mk (mkID, nama) values
+('MK001', 'Basis Data'),
+('MK002', 'Pemrograman Web'),
+('MK003', 'Analisis Numerik');
+
+-- Insert data ke tabel nilai
+insert into nilai (nilaiID, nim, mkID, dosenID, nilaiAngka) values
+('N001', 'A001', 'MK002', 'D002', 90),
+('N003', 'A003', 'MK003', 'D003', 70);
+
+select 
+    nilai.nilaiID,
+    mahasiswa.nama as nama_mahasiswa,
+    mk.nama as nama_mata_kuliah,
+    dosen.nama as nama_dosen,
+    nilai.nilaiAngka
+from nilai
+join mahasiswa on nilai.nim = mahasiswa.nim
+join mk on nilai.mkID = mk.mkID
+join dosen on nilai.dosenID = dosen.dosenID;
+
+
+
+
