@@ -1,0 +1,100 @@
+- Membuat database
+CREATE DATABASE siakad;
+USE siakad;
+
+- Tabel Dosen
+CREATE TABLE dosen (
+    id_dosen INT AUTO_INCREMENT PRIMARY KEY,
+    nama_dosen VARCHAR(50) NOT NULL,
+    nidn VARCHAR(20) NOT NULL,
+    alamat TEXT NOT NULL
+);
+
+- Tabel Mata Kuliah
+CREATE TABLE mata_kuliah (
+    kode_mata_kuliah VARCHAR(10) PRIMARY KEY,
+    nama_mata_kuliah VARCHAR(30) NOT NULL,
+    sks INT NOT NULL
+);
+
+- Tabel Distribusi Mata Kuliah
+CREATE TABLE distribusi_mata_kuliah (
+    id_distribusi INT AUTO_INCREMENT PRIMARY KEY,
+    id_dosen INT NOT NULL,
+    kode_mata_kuliah VARCHAR(10) NOT NULL,
+    tahun_ajaran VARCHAR(10) NOT NULL,
+    FOREIGN KEY (id_dosen) REFERENCES dosen(id_dosen),
+    FOREIGN KEY (kode_mata_kuliah) REFERENCES mata_kuliah(kode_mata_kuliah)
+);
+
+- Data Awal untuk Tabel Dosen
+INSERT INTO dosen (nama_dosen, nidn, alamat) VALUES
+('Nadya Fairuz', '11223334', 'Jl. Mekar No.1'),
+('Anisa Almaghfirah', '11223345', 'Jl. Mawar No.2'),
+('Eka Yuliana', '11223346', 'Jl. Anggrek No.3'),
+('Sari Suliana', '11223347', 'Jl. Cempaka No.4'),
+('Minzati Ifada', '11223348', 'Jl. Kenanga No.5'),
+('Izul Faraby', '11223349', 'Jl. Dahlia No.6'),
+('Teguh Irawan', '11223350', 'Jl. Flamboyan No.7'),
+('Afsal Faud', '11223351', 'Jl. Teratai No.8'),
+('Fikri Anjani', '11223352', 'Jl. Sakura No.9'),
+('Nur Fatimah', '11223353', 'Jl. Melati No.11');
+
+- Data Awal: Mata Kuliah
+INSERT INTO mata_kuliah (kode_mata_kuliah, nama_mata_kuliah, sks) VALUES
+('mk001', 'teknologi basis data', 3),
+('mk002', 'jaringan komputer', 3),
+('mk003', 'komunikasi data', 3),
+('mk004', 'analisis numerik', 3),
+('mk005', 'pemrograman web', 3),
+('mk006', 'bahasa inggris', 2),
+('mk007', 'ilmu komunikasi', 2),
+('mk008', 'kalkulus', 3),
+('mk009', 'matriks', 3),
+('mk010', 'hadist', 2);
+
+
+- Data Awal: Distribusi Mata Kuliah
+INSERT INTO distribusi_mata_kuliah (id_dosen, kode_mata_kuliah, tahun_ajaran) VALUES
+(1, 'mk001', '2024/2025'),
+(1, 'mk005', '2024/2025'),
+(3, 'mk002', '2024/2025'),
+(5, 'mk008', '2024/2025'),
+(7, 'mk003', '2024/2025'),
+(10, 'mk010', '2024/2025');
+
+- Query pertama: Menampilkan semua dosen beserta mata kuliah 
+SELECT 
+    d.id_dosen,
+    d.nama_dosen,
+    m.nama_mata_kuliah,
+    dis.tahun_ajaran
+FROM dosen d
+LEFT JOIN distribusi_mata_kuliah dis ON d.id_dosen = dis.id_dosen
+LEFT JOIN mata_kuliah m ON dis.kode_mata_kuliah = m.kode_mata_kuliah
+ORDER BY d.id_dosen;
+
+
+- Query kedua: Menampilkan semua mata kuliah beserta dosen pengajar 
+SELECT 
+    m.kode_mata_kuliah,
+    m.nama_mata_kuliah,
+    d.nama_dosen,
+    dis.tahun_ajaran
+FROM dosen d
+RIGHT JOIN distribusi_mata_kuliah dis ON d.id_dosen = dis.id_dosen
+RIGHT JOIN mata_kuliah m ON dis.kode_mata_kuliah = m.kode_mata_kuliah
+ORDER BY m.kode_mata_kuliah;
+
+- Query ketiga: Menampilkan hanya dosen yang sudah punya mata kuliah (relasi lengkap)
+SELECT 
+    d.id_dosen,
+    d.nama_dosen,
+    m.kode_mata_kuliah,
+    m.nama_mata_kuliah,
+    dis.tahun_ajaran
+FROM dosen d
+INNER JOIN distribusi_mata_kuliah dis ON d.id_dosen = dis.id_dosen
+INNER JOIN mata_kuliah m ON dis.kode_mata_kuliah = m.kode_mata_kuliah;
+
+
